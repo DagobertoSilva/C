@@ -4,7 +4,7 @@
 
 int main(){
     int numeroDeBits;
-    int *vetorBits;
+    int *vetorBits;    //
     int decimal = 0;
 
     printf("Digite quantos bits o numero tem\n");
