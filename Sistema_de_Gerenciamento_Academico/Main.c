@@ -10,7 +10,7 @@ typedef struct aluno{
 
 void ListarAlunos(Aluno *alunos, int tamanho){
     int i;
-    for (i = 0; i < tamanho - 1; i++)
+    for (i = 0; i < tamanho ; i++)
     {
         printf("\nNome Completo .........: ");
         puts(alunos[i].nome);
@@ -19,6 +19,27 @@ void ListarAlunos(Aluno *alunos, int tamanho){
         printf("\n\n");
     }
 }
+
+void CadastrarAluno (Aluno *alunos, int tamanho){
+    int i;
+    for (i = 0; i < tamanho; i++){
+         if (alunos[tamanho-1].matricula > 0){
+            printf("Espaço insuficiente");
+            break;
+        }else{
+            printf("\nNome Completo .........: ");
+            fgets(alunos[i].nome, 50, stdin);
+            printf("\nMatrícula .............: ");
+            scanf("%d", &alunos[i].matricula);
+        }
+        getchar();
+    }
+    
+   
+    
+   
+}
+
 
 void Menu(Aluno *alunos) {
     int opcao;
@@ -57,10 +78,7 @@ void Menu(Aluno *alunos) {
         switch (opcao) {
             case 1:
                 printf("\nCadastrar Aluno\n");
-                printf("\nNome Completo .........: ");
-                fgets(alunos[0].nome, 50, stdin);
-                printf("\nMatrícula .............: ");
-                scanf("%d", &alunos[0].matricula);
+                CadastrarAluno(alunos, 2);
 
                 break;
 
@@ -107,7 +125,7 @@ int main() {
     SetConsoleCP(CP_UTF8);
     setlocale(LC_ALL, ".UTF-8");
 
-    Aluno alunos[2] = {NULL};
+    Aluno alunos[2] = {" ", 0};
 
 
     Menu(&alunos);
