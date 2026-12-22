@@ -20,6 +20,18 @@ void ListarAlunos(Aluno *alunos, int tamanho){
     }
 }
 
+/*VerificaMatricula(Aluno *alunos, int tamanho, int matriculaVerificada){
+    int i;
+     for (i = 0; i < tamanho; i++){
+         if (alunos[i].matricula == matriculaVerificada){
+            printf("Matricula já existente digite outra!!!");
+            break;
+        }else{
+            break;
+        }
+    }
+}*/
+
 void CadastrarAluno (Aluno *alunos, int tamanho){
     int i;
     for (i = 0; i < tamanho; i++){
@@ -31,13 +43,10 @@ void CadastrarAluno (Aluno *alunos, int tamanho){
             fgets(alunos[i].nome, 50, stdin);
             printf("\nMatrícula .............: ");
             scanf("%d", &alunos[i].matricula);
+            //VerificaMatricula(alunos, 2, alunos[i].matricula);
         }
         getchar();
-    }
-    
-   
-    
-   
+    } 
 }
 
 
