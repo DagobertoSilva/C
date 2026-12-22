@@ -3,6 +3,11 @@
 #include <locale.h>
 #include <windows.h>
 
+typedef struct aluno{
+    char nome[50];
+    int matricula;
+}Aluno;
+
 void Menu() {
     int opcao;
 
