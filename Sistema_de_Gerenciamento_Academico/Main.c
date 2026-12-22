@@ -2,13 +2,25 @@
 #include <stdio.h>
 #include <locale.h>
 #include <windows.h>
-
+#include <string.h>
 typedef struct aluno{
     char nome[50];
     int matricula;
 }Aluno;
 
-void Menu() {
+void ListarAlunos(Aluno *alunos, int tamanho){
+    int i;
+    for (i = 0; i < tamanho - 1; i++)
+    {
+        printf("\nNome Completo .........: ");
+        puts(alunos[i].nome);
+        printf("Matrícula .............: ");
+        printf("%d", alunos[i].matricula);
+        printf("\n\n");
+    }
+}
+
+void Menu(Aluno *alunos) {
     int opcao;
 
     printf("\033[36m");
@@ -40,9 +52,16 @@ void Menu() {
             continue;
         }
 
+        getchar();
+
         switch (opcao) {
             case 1:
                 printf("\nCadastrar Aluno\n");
+                printf("\nNome Completo .........: ");
+                fgets(alunos[0].nome, 50, stdin);
+                printf("\nMatrícula .............: ");
+                scanf("%d", &alunos[0].matricula);
+
                 break;
 
             case 2:
@@ -63,6 +82,7 @@ void Menu() {
 
             case 6:
                 printf("\nListar Alunos e Disciplinas\n");
+                ListarAlunos(alunos, 2);
                 break;
 
             case 7:
@@ -85,10 +105,12 @@ int main() {
 
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
-
     setlocale(LC_ALL, ".UTF-8");
 
-    Menu();
+    Aluno alunos[2] = {NULL};
+
+
+    Menu(&alunos);
 
     return 0;
 }
