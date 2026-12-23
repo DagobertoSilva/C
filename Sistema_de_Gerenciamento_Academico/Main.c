@@ -20,19 +20,21 @@ void ListarAlunos(Aluno *alunos, int tamanho){
     }
 }
 
-/*VerificaMatricula(Aluno *alunos, int tamanho, int matriculaVerificada){
+int VerificaMatricula(Aluno *alunos, int tamanho, int matriculaVerificada){
     int i;
-     for (i = 0; i < tamanho; i++){
-         if (alunos[i].matricula == matriculaVerificada){
+    for (i = 0; i < tamanho; i++){
+        if (alunos[i].matricula == matriculaVerificada){
             printf("Matricula já existente digite outra!!!");
-            break;
-        }else{
-            break;
+            return 1;
         }
     }
-}*/
+    return 0;
+    
+}
+
 
 void CadastrarAluno (Aluno *alunos, int tamanho){
+    int quantidadeAlunos = 0;
     int i;
     for (i = 0; i < tamanho; i++){
          if (alunos[tamanho-1].matricula > 0){
@@ -41,9 +43,20 @@ void CadastrarAluno (Aluno *alunos, int tamanho){
         }else{
             printf("\nNome Completo .........: ");
             fgets(alunos[i].nome, 50, stdin);
-            printf("\nMatrícula .............: ");
-            scanf("%d", &alunos[i].matricula);
-            //VerificaMatricula(alunos, 2, alunos[i].matricula);
+            if (quantidadeAlunos > 0 && (alunos, 2, alunos[i].matricula) == 1){
+                
+            }else{
+                printf("\nNome Completo .........: ");
+                fgets(alunos[i].nome, 50, stdin);
+                quantidadeAlunos++;
+            }
+            
+            
+            //printf("\nMatrícula .............: ");
+            //scanf("%d", &alunos[i].matricula);   
+            
+           
+            
         }
         getchar();
     } 
@@ -129,7 +142,7 @@ void Menu(Aluno *alunos) {
 }
 
 int main() {
-
+    
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
     setlocale(LC_ALL, ".UTF-8");
